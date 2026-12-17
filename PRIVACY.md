@@ -1,6 +1,6 @@
 # Privacy policy: ASU Prereq Helper
 
-**Last updated:** May 3, 2026
+**Last updated:** December 17, 2026
 
 This policy describes the Chrome extension **ASU Prereq Helper** (“the Extension”).
 
@@ -12,11 +12,11 @@ The Extension runs on Arizona State University (`asu.edu`) websites. It reads pu
 
 - The Extension **does not** collect personal information, analytics, or browsing history for the developer.
 - The Extension **does not** sell or share data with third parties.
-- The Extension may store **only** the following on your device using Chrome’s extension storage APIs:
+- The Extension may store **only** the following using Chrome’s extension storage APIs:
   - The **last session (term) code** detected from a Class Search URL or link on the page, so requirement lookups can keep working when the address bar does not include a term code.
   - An **optional manual session code** if you choose to set one in the extension options.
 
-These values stay on your device and are used only to choose the correct term when querying the public API.
+The last detected term stays on your device. The optional manual code uses Chrome sync storage, so if Chrome sync is on, Google may copy it to other browsers signed in to your Google Account. The developer does not receive either value. Both are used only to choose the correct term when querying the public API.
 
 ## Permissions
 

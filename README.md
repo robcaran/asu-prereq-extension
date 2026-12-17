@@ -1,59 +1,73 @@
 # ASU Prereq Helper
 
-A Chrome extension that shows prerequisites and credit equivalencies in-line. 
+See prerequisites and credit rules next to each course on ASU Class Search, without opening every dropdown.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Chrome](https://img.shields.io/badge/Chrome-Extension-yellow.svg)](https://www.google.com/chrome/)
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/ijllgecncbchpbkomjamlglgjciecoia)**
 
----
-
-![ASU Prereq Helper on Class Search](images/i1.png)
-
----
+![Class Search results with a prerequisite card next to CSE 205, CSE 220, and CSE 230](images/i1.png)
 
 ## What it shows
 
-Search for any class on [ASU Class Search](https://catalog.apps.asu.edu/) and each result gets a small card with:
+Each course in your search results gets a small card:
 
-- **Prereq:** what you need to take before enrolling
-- **Credit for:** which other classes this one counts as (useful for knowing if credits overlap)
+- **Prereq:** courses you need before you enroll
+- **Credit for:** courses that ASU lists under the same credit rule, so you can spot overlap
 
-All info comes straight from ASU's own API.
+The information comes from ASU's own course API.
 
----
+![How to read the card: Prereq lists what to take first, and Credit for lists courses that overlap](images/i2.png)
 
-## Usage
+## How to use it
 
-1. Open [ASU Class Search](https://catalog.apps.asu.edu/)
-2. Search for any class
-3. Prereq info appears automatically under each result
+1. Install the extension.
+2. Open [ASU Class Search](https://catalog.apps.asu.edu/catalog/classes).
+3. Search for a class. The cards appear under each result.
 
-If cards are not showing after a search, try refreshing the page. In rare cases where the extension still cannot detect the term, you can set it manually via the extension Options (right-click the icon).
+**No cards?** Refresh the page first. If that does not help, right-click the extension icon, choose **Options**, and enter the four-digit term code. You can find it after `term=` in the Class Search URL.
 
-![Prereq card closeup](images/i2.png)
+If you set a term code, clear it when the semester changes. It always overrides the term on the page.
 
----
+## Known limits
+
+The card is a summary. Check the full course details on ASU before you enroll.
+
+- It only shows prerequisites that name a course. Requirements such as credit hours, major, or class standing are left out, and the card may say "None" when one of these exists.
+- Some shortened course lists can lose a course. For example, "CSE 110 OR 205" currently shows only CSE 110.
+- It hides "C or better" to keep the card short.
+
+## How it works
+
+1. `content.js` finds the courses on the page and works out the term.
+2. It asks `background.js` for each course, and `background.js` requests the text from ASU.
+3. `content.js` shortens the text and adds the card.
+4. It watches the page, so new results get cards too.
+
+| File | Job |
+| --- | --- |
+| `manifest.json` | Tells Chrome what runs where, and with which permissions |
+| `content.js` | Finds courses, shortens the text, and draws the cards |
+| `background.js` | Requests course data from ASU |
+| `options.html`, `options.js` | The settings page for the term code |
+
+It is plain JavaScript, with no frameworks and no build step.
+
+## Run it locally
+
+1. Clone this repo.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the repo folder.
+4. After a code change, click the reload icon on the extension, then refresh Class Search.
+
+To package a release, see [docs/publishing.md](docs/publishing.md).
 
 ## Privacy
 
-- No data collected, no tracking, no ads
-- All course info is pulled directly from ASU
-- Only your term code is saved locally so lookups keep working between visits
+No accounts, no tracking, and no ads. The extension saves only your term code. Read the [privacy policy](https://robcaran.github.io/asu-prereq-extension/privacy.html).
 
-Full policy: [privacy.html](https://robcaran.github.io/asu-prereq-extension/privacy.html)
+## Feedback
 
----
-
-## Contributing
-
-Open an issue or pull request on [GitHub](https://github.com/robcaran/asu-prereq-extension/issues).
-
----
+Found a wrong or missing prerequisite? [Open an issue](https://github.com/robcaran/asu-prereq-extension/issues) with the course code and the term.
 
 ## License
 
-MIT -- see [LICENSE](LICENSE).
-
----
-
-Made for ASU students. If it helps, give it a star.
+[MIT](LICENSE). This is an independent student project. It is not affiliated with or endorsed by Arizona State University.
